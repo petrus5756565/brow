@@ -1,0 +1,312 @@
+/* ===== RESET & BASE ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #05071a;
+  overflow: hidden;
+  font-family: 'Nunito', sans-serif;
+}
+
+/* ===== ROOT CONTAINER ===== */
+#brawl-root {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  background: #05071a;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* ===== CANVAS DE ESTRELAS ===== */
+#stars-canvas {
+  position: absolute;
+  inset: 0;
+}
+
+/* ===== TÍTULO ===== */
+#title {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Lilita One', cursive;
+  font-size: 36px;
+  color: #ffe44d;
+  text-shadow: 0 0 12px #ff9f00, 2px 2px 0 #b85a00;
+  letter-spacing: 2px;
+  white-space: nowrap;
+  z-index: 10;
+}
+
+/* ===== DICA DE ROLAGEM ===== */
+#scroll-hint {
+  position: absolute;
+  top: 68px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 13px;
+  color: #aaa8d4;
+  z-index: 10;
+  letter-spacing: 1px;
+}
+
+/* ===== TRILHA DOS BRAWLERS ===== */
+#brawlers-track {
+  position: absolute;
+  top: 105px;
+  left: 0;
+  right: 0;
+  height: 360px;
+  display: flex;
+  align-items: center;
+  cursor: grab;
+  z-index: 5;
+}
+
+#brawlers-track:active {
+  cursor: grabbing;
+}
+
+#brawlers-inner {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  padding: 0 200px;
+  transition: transform 0.05s linear;
+  will-change: transform;
+}
+
+/* ===== CARD DO BRAWLER ===== */
+.brawler-card {
+  flex-shrink: 0;
+  width: 140px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+}
+
+.brawler-img {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  border: 3px solid var(--border-color);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 56px;
+  line-height: 1;
+  background: var(--bg);
+  transition: transform 0.3s, filter 0.3s;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.brawler-card:hover .brawler-img {
+  filter: drop-shadow(0 0 18px var(--glow));
+  transform: scale(1.08);
+}
+
+.brawler-name {
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 1px 4px #000;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.brawler-rarity {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-top: 3px;
+  text-transform: uppercase;
+  color: var(--rarity-color);
+}
+
+/* ===== ESTADO SELECIONADO ===== */
+.brawler-card.selected .brawler-img {
+  border-color: #ffe44d;
+  box-shadow: 0 0 0 6px rgba(255, 228, 77, 0.25);
+  transform: scale(1.12) translateY(-8px);
+}
+
+.brawler-card.selected .brawler-name {
+  color: #ffe44d;
+}
+
+/* ===== BRILHO SOB O CARD SELECIONADO ===== */
+.selected-glow {
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 228, 77, 0.35);
+  filter: blur(6px);
+  display: none;
+}
+
+.brawler-card.selected .selected-glow {
+  display: block;
+}
+
+/* ===== BOTÕES DE SETA ===== */
+#scroll-arrows {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 12px;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.arr-btn {
+  pointer-events: all;
+  background: rgba(255, 228, 77, 0.15);
+  border: 2px solid rgba(255, 228, 77, 0.4);
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  font-size: 22px;
+  color: #ffe44d;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+  para baixo::after {
+    animation-duration: 
+}
+
+.arr-btn:hover {
+  background: rgba(255, 228, 77, 0.3);
+}
+
+/* ===== PAINEL DE DESCRIÇÃO ===== */
+#desc-panel {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 580px;
+  max-width: 92%;
+  background: rgba(12, 14, 40, 0.92);
+  border: 2px solid rgba(255, 228, 77, 0.35);
+  border-radius: 16px;
+  padding: 18px 28px;
+  z-index: 10;
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  box-shadow: 0 4px 32px rgba(0, 0, 0, 0.7);
+  min-height: 88px;
+}
+
+#desc-placeholder {
+  font-size: 14px;
+  color: #5a5870;
+  text-align: center;
+  width: 100%;
+  background-position-x: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+#desc-icon {
+  font-size: 48px;
+  flex-shrink: 0;
+  line-height: 1;
+  display: none;
+}
+
+#desc-text {
+  flex: 1;
+  display: none;
+}
+
+#desc-name {
+  font-family: 'Lilita One', cursive;
+  font-size: 20px;
+  color: #ffe44d;
+  text-shadow: 1px 1px 0 #b85a00;
+  margin-bottom: 4px;
+}
+
+#desc-rarity {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+#desc-body {
+  font-size: 13px;
+  color: #c8c6f0;
+  line-height: 1.55;
+}
+
+
+
+
+/* ===== ANIMAÇÃO DE FLUTUAÇÃO (gerada via JS) ===== */
+@keyframes float-base {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-12px); }
+}
+
+
+role::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: rgba(255, 228, 77, 0.25);
+  filter: blur(8px);
+  opacity: 0;
+  animation: float-base linear infinite;
+}
+
+
+card role::after {
+  animation-duration: 3s;
+  parabaixo::after {
+    animation-duration: 4s;
+  }
+  role:hover::after {
+    opacity: 1;
+  }baixo::after {
+    animation-duration: 4s;
+
+    card:hover::after {
+      opacity: 1;
+      flexbox: 1; 
+      card:hover::after {
+        opacity: 1;
+      }
+  }
+
+  interface role {
+    animation-duration: 3s;
+  }para celular::after {
+    animation-duration: 4s;
+  }
+} 
